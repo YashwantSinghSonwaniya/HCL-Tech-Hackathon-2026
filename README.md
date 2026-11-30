@@ -1,23 +1,26 @@
 # DocCheck AI
 
-Prototype for synthetic banking customer onboarding and KYC. The repository is split into a React client and an Express API. The API owns validation and decision logic; Gemini, when added, will only extract document fields and will never decide whether a document is genuine or approve/reject an application.
+Scaffold for a synthetic-data-only banking onboarding and KYC prototype. This step contains server infrastructure, client navigation placeholders, and no authentication or onboarding features.
 
-## Prerequisites
+## Requirements
 
 - Node.js 20+
-- PostgreSQL (database work is introduced in a later step)
+- PostgreSQL
 
-## Start the scaffold
+## Setup
 
-```sh
-npm install
-npm run dev
-```
+1. Create a PostgreSQL database for local development.
+2. Copy `server/.env.example` to `server/.env` and set `DATABASE_URL`.
+3. Copy `client/.env.example` to `client/.env`.
+4. Install dependencies and start both apps from the repository root:
 
-The Vite client runs at `http://localhost:5173`; the API runs at `http://localhost:4000`. The API exposes `GET /api/health`.
+   ```sh
+   npm install
+   npm run dev
+   ```
 
-Copy `server/.env.example` to `server/.env` before configuring secrets in a later step. Never put the Gemini key in the client environment.
+The Vite client is at `http://localhost:5173` and the API is at `http://localhost:4000`. `GET /api/health` checks the API and database connection.
 
-## Synthetic data only
+For a production client build, run `npm run build`.
 
-Do not use real customer documents or personal information in this prototype. Document readability is not proof of authenticity, and only an employee may approve or reject an application.
+Keep all prototype data synthetic. The Gemini key belongs only in the server environment; never expose it through the client.
