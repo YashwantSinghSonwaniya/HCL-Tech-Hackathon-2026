@@ -1,5 +1,14 @@
 {
   "Savings Account": {
+    "description": "Personal digital savings account with standard PAN & Aadhaar KYC verification.",
+    "acceptedDocumentTypes": ["PAN Card", "Aadhaar", "Address Proof"],
+    "requiredDocuments": {
+      "mandatory": ["PAN Card", "Aadhaar"],
+      "optional": ["Address Proof"]
+    }
+  },
+  "Current Account": {
+    "description": "Everyday transaction account with identity and address document cross-check.",
     "acceptedDocumentTypes": ["PAN Card", "Aadhaar", "Address Proof"],
     "requiredDocuments": {
       "mandatory": ["PAN Card", "Aadhaar"],

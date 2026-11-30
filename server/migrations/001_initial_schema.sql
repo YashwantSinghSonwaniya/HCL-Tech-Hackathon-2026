@@ -1,40 +1,41 @@
 CREATE TABLE IF NOT EXISTS aadhaar_records (
-  aadhaar_number VARCHAR(12) PRIMARY KEY,
+  aadhaar_number TEXT PRIMARY KEY,
   full_name TEXT NOT NULL,
-  dob DATE NOT NULL,
-  mobile VARCHAR(20),
+  dob TEXT NOT NULL,
+  mobile TEXT,
   email TEXT,
-  pan_number VARCHAR(10),
+  pan_number TEXT,
   address TEXT,
   city TEXT,
   state TEXT,
-  pincode VARCHAR(10),
-  update_requests JSONB NOT NULL DEFAULT '[]'::jsonb,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  pincode TEXT,
+  update_requests TEXT NOT NULL DEFAULT '[]',
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
 );
 
 CREATE TABLE IF NOT EXISTS accounts (
-  account_id VARCHAR(18) PRIMARY KEY,
-  aadhaar_number VARCHAR(12) REFERENCES aadhaar_records(aadhaar_number) ON DELETE SET NULL,
-  entered_aadhaar VARCHAR(12),
+  account_id TEXT PRIMARY KEY,
+  aadhaar_number TEXT REFERENCES aadhaar_records(aadhaar_number) ON DELETE SET NULL,
+  entered_aadhaar TEXT,
   service_type TEXT NOT NULL,
   status TEXT NOT NULL DEFAULT 'DRAFT' CHECK (status IN (
     'DRAFT', 'SUBMITTED', 'AI_PROCESSING', 'ACTION_REQUIRED',
     'PENDING_REVIEW', 'MORE_INFO_REQUESTED', 'APPROVED', 'REJECTED',
     'VERIFICATION_ERROR'
   )),
-  entered_data JSONB NOT NULL DEFAULT '{}'::jsonb,
-  documents JSONB NOT NULL DEFAULT '[]'::jsonb,
-  extracted_data JSONB,
-  field_results JSONB,
+  entered_data TEXT NOT NULL DEFAULT '{}',
+  documents TEXT NOT NULL DEFAULT '[]',
+  extracted_data TEXT,
+  field_results TEXT,
   overall_result TEXT,
-  review_history JSONB NOT NULL DEFAULT '[]'::jsonb,
+  review_history TEXT NOT NULL DEFAULT '[]',
   decision_note TEXT,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
 );
 
 CREATE INDEX IF NOT EXISTS accounts_status_idx ON accounts(status);
 CREATE INDEX IF NOT EXISTS accounts_aadhaar_number_idx ON accounts(aadhaar_number);
 CREATE INDEX IF NOT EXISTS accounts_entered_aadhaar_idx ON accounts(entered_aadhaar);
+CREATE INDEX IF NOT EXISTS accounts_created_at_idx ON accounts(created_at DESC);

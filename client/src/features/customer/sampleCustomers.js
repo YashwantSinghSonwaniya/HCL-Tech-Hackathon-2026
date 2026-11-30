@@ -1,0 +1,50 @@
+export const CUSTOMER_FIELDS = [
+  { name: 'fullName', label: 'Full name (as on PAN / Aadhaar)', placeholder: 'Aarav Mehta', required: true },
+  { name: 'gender', label: 'Gender', type: 'select', options: ['Male', 'Female', 'Other', 'Prefer not to say'], required: true },
+  { name: 'dob', label: 'Date of birth', type: 'date', required: true },
+  { name: 'panNumber', label: 'PAN number', placeholder: 'ABCDE1234F', required: true },
+  { name: 'aadhaarNumber', label: 'Aadhaar number (12 digits)', placeholder: '999900001111', required: true },
+  { name: 'mobile', label: 'Mobile number', placeholder: '9876543210' },
+  { name: 'email', label: 'Email address', type: 'email', placeholder: 'aarav.mehta@example.test' },
+  { name: 'pincode', label: 'PIN code', placeholder: '411001' },
+  { name: 'city', label: 'City', placeholder: 'Pune' },
+  { name: 'state', label: 'State', placeholder: 'Maharashtra' },
+  { name: 'address', label: 'Residential address', placeholder: '42 MG Road, Camp', full: true },
+];
+
+export const SYNTHETIC_PRESETS = [
+  {
+    label: 'Aarav Mehta (Matching Demo)',
+    dot: '#10b981',
+    data: {
+      fullName: 'Aarav Mehta',
+      gender: 'Male',
+      dob: '1993-04-12',
+      panNumber: 'ABCDE1234F',
+      aadhaarNumber: '999900001111',
+      mobile: '9876543210',
+      email: 'aarav.mehta@example.test',
+      pincode: '411001',
+      city: 'Pune',
+      state: 'Maharashtra',
+      address: '42 MG Road, Camp',
+    },
+  },
+  {
+    label: 'Priya Nair (Synthetic)',
+    dot: '#f59e0b',
+    data: {
+      fullName: 'Priya Nair',
+      gender: 'Female',
+      dob: '1989-11-03',
+      panNumber: 'FGHIJ5678K',
+      aadhaarNumber: '999900002222',
+      mobile: '9822001122',
+      email: 'priya.nair@example.test',
+      pincode: '302001',
+      city: 'Jaipur',
+      state: 'Rajasthan',
+      address: '18 MI Road, Ashok Nagar',
+    },
+  },
+];
