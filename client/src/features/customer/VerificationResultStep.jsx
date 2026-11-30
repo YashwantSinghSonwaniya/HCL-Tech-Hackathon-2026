@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import StatusBadge from '../../components/StatusBadge.jsx';
 import { StageCard } from '../../components/VerificationStages.jsx';
 import ComparisonTable from '../../components/ComparisonTable.jsx';
+import ImprovementReview from '../../components/ImprovementReview.jsx';
 
 export default function VerificationResultStep({
   account,
@@ -15,6 +16,7 @@ export default function VerificationResultStep({
   const docs          = account?.documents || [];
   const fieldResults  = account?.field_results;
   const hasComparison = Boolean(fieldResults?.fields?.length || fieldResults?.stages?.length);
+  const improvements  = fieldResults?.improvements || [];
 
   const verdictCls = (() => {
     const s = String(account?.status || 'DRAFT');
@@ -54,11 +56,17 @@ export default function VerificationResultStep({
           </h3>
           <dl style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px 12px', margin: 0, fontSize: 13.5 }}>
             <div><dt className="muted" style={{ fontSize: 11 }}>Full Name</dt><dd style={{ margin: 0, fontWeight: 700 }}>{entered.fullName || '—'}</dd></div>
+            <div><dt className="muted" style={{ fontSize: 11 }}>Gender</dt><dd style={{ margin: 0, fontWeight: 700 }}>{entered.gender || '—'}</dd></div>
             <div><dt className="muted" style={{ fontSize: 11 }}>DOB</dt><dd style={{ margin: 0, fontWeight: 700 }}>{entered.dob || '—'}</dd></div>
             <div><dt className="muted" style={{ fontSize: 11 }}>PAN</dt><dd style={{ margin: 0, fontWeight: 700 }}>{entered.panNumber || '—'}</dd></div>
             <div><dt className="muted" style={{ fontSize: 11 }}>Aadhaar</dt><dd style={{ margin: 0, fontWeight: 700 }}>{entered.aadhaarNumber || '—'}</dd></div>
             <div><dt className="muted" style={{ fontSize: 11 }}>PIN Code</dt><dd style={{ margin: 0, fontWeight: 700 }}>{entered.pincode || '—'}</dd></div>
-            <div><dt className="muted" style={{ fontSize: 11 }}>City / State</dt><dd style={{ margin: 0, fontWeight: 700 }}>{[entered.city, entered.state].filter(Boolean).join(', ') || '—'}</dd></div>
+            <div style={{ gridColumn: '1 / -1' }}>
+              <dt className="muted" style={{ fontSize: 11 }}>City / State / Address</dt>
+              <dd style={{ margin: 0, fontWeight: 700 }}>
+                {[entered.address, entered.city, entered.state].filter(Boolean).join(', ') || '—'}
+              </dd>
+            </div>
           </dl>
         </div>
 
@@ -103,6 +111,15 @@ export default function VerificationResultStep({
               <Link to="/employee">View Employee Dashboard →</Link>
             </div>
           </div>
+
+          {/* Actionable Review: Where to Improve */}
+          {improvements.length > 0 && (
+            <ImprovementReview
+              improvements={improvements}
+              onEditDetails={onBackToDetails}
+              onManageDocuments={onBackToDocuments}
+            />
+          )}
 
           {fieldResults.stages?.length > 0 && (
             <div>

@@ -14,15 +14,39 @@ export default function DocumentUploadStep({
   const uploadedDocs  = account?.documents || [];
   const getUploaded   = (type) => uploadedDocs.find((doc) => doc.type === type);
 
+  const missingMandatory = Array.from(mandatorySet).filter((type) => !getUploaded(type));
+  const canContinue = missingMandatory.length === 0 && !uploadingType && uploadedDocs.length > 0;
+
   return (
     <div style={{ display: 'grid', gap: 20 }}>
       <div>
         <h2 style={{ fontSize: 20, fontWeight: 800, marginBottom: 4 }}>Upload KYC documents</h2>
         <p className="muted" style={{ margin: 0, fontSize: 14 }}>
-          Upload PDF, JPG, or PNG files (max 5 MB each). Gemini AI will extract text from these
-          files to verify your application.
+          Upload PDF, JPG, or PNG files (max 5 MB each). All mandatory documents must be uploaded
+          before proceeding to Gemini AI verification.
         </p>
       </div>
+
+      {missingMandatory.length > 0 && (
+        <div style={{
+          background: 'var(--warn-bg)',
+          border: '1.5px solid #fde68a',
+          borderRadius: 10,
+          padding: '10px 16px',
+          color: '#92400e',
+          fontSize: 13.5,
+          fontWeight: 600,
+          display: 'flex',
+          alignItems: 'center',
+          gap: 8,
+        }}>
+          <span>📌</span>
+          <span>
+            Please upload mandatory document{missingMandatory.length > 1 ? 's' : ''}:{' '}
+            <b>{missingMandatory.join(', ')}</b> before moving to verification.
+          </span>
+        </div>
+      )}
 
       <div style={{ display: 'grid', gap: 14 }}>
         {acceptedTypes.map((type) => {
@@ -92,18 +116,26 @@ export default function DocumentUploadStep({
         })}
       </div>
 
-      <div style={{ display: 'flex', gap: 12, justifyContent: 'space-between', flexWrap: 'wrap', paddingTop: 6 }}>
+      <div style={{ display: 'flex', gap: 12, justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', paddingTop: 6 }}>
         <button type="button" className="btn btn-ghost" onClick={onBack}>
           ← Back to Details
         </button>
-        <button
-          type="button"
-          className="btn btn-cust"
-          disabled={uploadedDocs.length === 0 || Boolean(uploadingType)}
-          onClick={onContinue}
-        >
-          Review &amp; Compare with Gemini AI →
-        </button>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          {!canContinue && (
+            <span className="muted" style={{ fontSize: 12.5, fontWeight: 600 }}>
+              * Upload mandatory documents to proceed
+            </span>
+          )}
+          <button
+            type="button"
+            className="btn btn-cust"
+            disabled={!canContinue}
+            onClick={onContinue}
+          >
+            Review &amp; Compare with Gemini AI →
+          </button>
+        </div>
       </div>
     </div>
   );

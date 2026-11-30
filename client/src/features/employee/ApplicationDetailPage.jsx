@@ -4,6 +4,7 @@ import StatusBadge from '../../components/StatusBadge.jsx';
 import { StageCard } from '../../components/VerificationStages.jsx';
 import ComparisonTable from '../../components/ComparisonTable.jsx';
 import HistoryTimeline from '../../components/HistoryTimeline.jsx';
+import ImprovementReview from '../../components/ImprovementReview.jsx';
 import { fetchEmployeeApplication, submitEmployeeDecision } from './employeeApi.js';
 
 export default function ApplicationDetailPage() {
@@ -68,10 +69,11 @@ export default function ApplicationDetailPage() {
   }
 
   const { account, aadhaarReference } = detail;
-  const entered     = account.entered_data || {};
-  const fields      = account.field_results?.fields || [];
-  const stages      = account.field_results?.stages || [];
-  const history     = [...(account.review_history || [])].reverse();
+  const entered      = account.entered_data || {};
+  const fields       = account.field_results?.fields || [];
+  const stages       = account.field_results?.stages || [];
+  const improvements = account.field_results?.improvements || [];
+  const history      = [...(account.review_history || [])].reverse();
 
   const verdictCls = (() => {
     const s = String(account.status || 'DRAFT');
@@ -98,7 +100,7 @@ export default function ApplicationDetailPage() {
               {account.overall_result && <StatusBadge status={account.overall_result} />}
             </div>
             <p className="muted" style={{ margin: 0, fontSize: 14 }}>
-              <strong>{account.account_id}</strong> • {account.service_type} • Created {new Date(account.created_at).toLocaleString()}
+              <strong>{account.account_id}</strong> • {account.service_type}{entered.gender ? ` • ${entered.gender}` : ''} • Created {new Date(account.created_at).toLocaleString()}
             </p>
           </div>
         </div>
@@ -161,6 +163,10 @@ export default function ApplicationDetailPage() {
       {/* Two-column layout: comparison + history */}
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.3fr) minmax(0, 1fr)', gap: 20, alignItems: 'start' }}>
         <div style={{ display: 'grid', gap: 18 }}>
+          {improvements.length > 0 && (
+            <ImprovementReview improvements={improvements} isEmployeeView />
+          )}
+
           <div>
             <h2 style={{ fontSize: 18, fontWeight: 800, marginBottom: 12 }}>Customer Input vs Gemini Extraction</h2>
             <ComparisonTable fields={fields} />

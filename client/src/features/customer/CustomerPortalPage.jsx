@@ -11,7 +11,7 @@ import {
   verifyCustomerDocuments,
 } from './customerApi.js';
 import ServiceAndResumeStep from './ServiceAndResumeStep.jsx';
-import CustomerDetailsStep from './CustomerDetailsStep.jsx';
+import CustomerDetailsStep, { getCustomerDetailsErrors } from './CustomerDetailsStep.jsx';
 import DocumentUploadStep from './DocumentUploadStep.jsx';
 import VerificationResultStep from './VerificationResultStep.jsx';
 
@@ -106,7 +106,25 @@ export default function CustomerPortalPage() {
     } finally { setVerifying(false); }
   };
 
-  const canJumpToStep = (targetStep) => targetStep <= 1 || Boolean(account);
+  const isDetailsValid = useMemo(() => {
+    const errs = getCustomerDetailsErrors(data);
+    return Object.keys(errs).length === 0;
+  }, [data]);
+
+  const hasMandatoryDocs = useMemo(() => {
+    if (!account) return false;
+    const mandatory = activeService?.requiredDocuments?.mandatory || [];
+    const uploadedTypes = new Set((account.documents || []).map((d) => d.type));
+    return mandatory.length > 0 && mandatory.every((type) => uploadedTypes.has(type));
+  }, [account, activeService]);
+
+  const canJumpToStep = (targetStep) => {
+    if (targetStep === 0) return true;
+    if (targetStep === 1) return Boolean(serviceType);
+    if (targetStep === 2) return Boolean(serviceType) && Boolean(account) && isDetailsValid;
+    if (targetStep === 3) return Boolean(serviceType) && Boolean(account) && isDetailsValid && hasMandatoryDocs;
+    return false;
+  };
 
   return (
     <div className="app-main" style={{ display: 'grid', gap: 20 }}>
@@ -133,7 +151,14 @@ export default function CustomerPortalPage() {
       <Stepper
         steps={STEPS}
         currentStep={step}
-        onSelect={(target) => { if (canJumpToStep(target)) setStep(target); }}
+        isUnlocked={canJumpToStep}
+        onSelect={(target) => {
+          if (canJumpToStep(target)) {
+            setStep(target);
+          } else {
+            setError('Please complete the current section before proceeding to the next step.');
+          }
+        }}
       />
 
       {error && (

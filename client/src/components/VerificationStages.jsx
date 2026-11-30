@@ -9,20 +9,28 @@ export function worstCheckStatus(checks = []) {
   ), 'pass');
 }
 
-export function Stepper({ steps, currentStep, onSelect }) {
+export function Stepper({ steps, currentStep, onSelect, isUnlocked }) {
   return (
     <div className="stepper">
       {steps.map((label, index) => {
         const isDone   = index < currentStep;
         const isActive = index === currentStep;
+        const unlocked = isUnlocked ? isUnlocked(index) : true;
         return (
           <button
             type="button"
             key={label}
             className={`step-item${isActive ? ' step-active' : ''}${isDone ? ' step-done' : ''}`}
-            onClick={() => onSelect?.(index)}
+            disabled={!unlocked}
+            style={{
+              cursor: unlocked ? 'pointer' : 'not-allowed',
+              opacity: unlocked ? 1 : 0.5,
+            }}
+            onClick={() => {
+              if (unlocked) onSelect?.(index);
+            }}
           >
-            <span className="step-num">{isDone ? '✓' : index + 1}</span>
+            <span className="step-num">{isDone ? '✓' : unlocked ? index + 1 : '🔒'}</span>
             <span style={{ fontSize: 13.5, fontWeight: 700 }}>{label}</span>
           </button>
         );
