@@ -13,7 +13,9 @@ export const app = express();
 app.use(helmet());
 app.use(cors({
   origin(origin, callback) {
-    if (!origin || env.clientUrls.includes(origin)) return callback(null, true);
+    const localDevelopmentOrigin = process.env.NODE_ENV !== 'production'
+      && /^https?:\/\/localhost:\d+$/.test(origin || '');
+    if (!origin || env.clientUrls.includes(origin) || localDevelopmentOrigin) return callback(null, true);
     const error = new Error('Origin is not allowed by CORS');
     error.status = 403;
     return callback(error);

@@ -1,0 +1,9 @@
+{
+  "Savings Account": {
+    "acceptedDocumentTypes": ["PAN Card", "Aadhaar", "Address Proof"],
+    "requiredDocuments": {
+      "mandatory": ["PAN Card", "Aadhaar"],
+      "optional": ["Address Proof"]
+    }
+  }
+}

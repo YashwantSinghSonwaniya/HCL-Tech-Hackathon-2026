@@ -19,6 +19,13 @@ Scaffold for a synthetic-data-only banking onboarding and KYC prototype. This st
    npm run dev
    ```
 
+5. Apply the schema and load synthetic demo records:
+
+   ```sh
+   npm run migrate
+   npm run seed
+   ```
+
 The Vite client is at `http://localhost:5173` and the API is at `http://localhost:4000`. `GET /api/health` checks the API and database connection.
 
 For a production client build, run `npm run build`.
