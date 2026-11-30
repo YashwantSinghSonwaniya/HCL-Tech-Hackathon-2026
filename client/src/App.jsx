@@ -1,3 +1,4 @@
+import React from 'react';
 import { Link, Navigate, Route, Routes } from 'react-router-dom';
 
 const areas = [
